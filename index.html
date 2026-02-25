@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="./styles.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <header class="center">
+        <h1>POKE API</h1>
+        <input type="search" class="buscar" name="buscar-pokemon" id="name" placeholder="Buscar Pokémon por nombre o ID...">   
+    </header>
+    <main>
+        <aside class="intro center line hidden" id="intro" >
+            <h2>Selecciona un Pokémon</h2>
+            <p>Haz click en una tarjeta para ver sus estadísticas completas</p>
+        </aside>
+        <div class="pokemones" id="resultados">  
+        </div>
+    </main>
+<script src="./app.js"></script>   
+</body>
+</html>
