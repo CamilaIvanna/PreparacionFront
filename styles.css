@@ -1,0 +1,291 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+:root {
+    --bg-header-ppal: #9b1b1b;
+    --bg-aside: #212121;
+    --bg-body: #0f0f0f;
+    --color-titulo: #cbcbcb;
+    --bg-line: #ffc800;
+    --color-subtitulo: #f8f4f1;
+    --bg-card: #282828;
+}
+
+body {
+    background: var(--bg-body);
+    line-height: 1.5rem;
+    overflow-x: hidden;
+}
+
+/* Tipografía pixel */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Press Start 2P', cursive;
+}
+
+/* HEADER */
+
+header {
+    background: linear-gradient(to bottom, var(--bg-header-ppal), black);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+
+    height: 150px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+h1 {
+    color: var(--color-titulo);
+    font-size: 28px;
+
+    text-shadow:
+        0 2px 0 #a0a0a0,
+        0 4px 6px rgba(0,0,0,0.6),
+        0 0 8px rgba(255,255,255,0.15);
+}
+
+/* UTILIDADES */
+
+.center {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+/* INPUT */
+
+.buscar {
+    width: 330px;
+    height: 35px;
+    padding: 0 20px;
+
+    border-radius: 25px;
+    border: none;
+    outline: none;
+
+    text-align: center;
+}
+
+/* ASIDE */
+
+aside {
+    background: var(--bg-aside);
+    border-bottom: var(--bg-line) 5px solid;
+
+    text-align: center;
+    padding: 50px 20px;
+    overflow-y: auto;
+}
+
+h2 {
+    color: var(--color-subtitulo);
+    font-size: 16px;
+}
+
+aside p {
+    color: var(--color-subtitulo);
+    padding: 0 30px;
+}
+
+aside h3,
+.stats {
+    color: var(--color-subtitulo);
+}
+
+/* GRID */
+
+.pokemones {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+
+    padding: 20px;
+    min-width: 0;
+}
+
+/* CARDS */
+
+.card {
+    background-color: var(--bg-card);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 20px;
+    padding: 20px;
+
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+.card.active {
+    outline: 2px solid var(--bg-line);
+    transform: scale(1.03);
+}
+
+.card img {
+    height: 150px;
+}
+
+.card .numeral {
+    font-size: 14px;
+    color: var(--color-subtitulo);
+}
+
+.card .nombre {
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--color-subtitulo);
+}
+
+/* ELEMENTOS EXTRA */
+
+.pokemon-img {
+    width: 200px;
+    margin: 10px 0;
+}
+
+/* 🔥 ANCHO AUTOMÁTICO DEL TIPO */
+
+.tipo {
+    background: var(--bg-line);
+    color: black;
+
+    padding: 6px 14px;
+    border-radius: 20px;
+
+    font-weight: bold;
+    margin: 10px 0;
+
+    display: inline-block;
+    box-shadow: 0 0 12px rgba(0,0,0,0.4);
+}
+
+/* 🔥 CONTENEDOR FLEX PARA CENTRADO PERFECTO */
+
+.tipo-container {
+    display: flex;
+    justify-content: center;
+}
+
+/* META INFO */
+
+.meta {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    color: white;
+}
+
+/* DESKTOP */
+
+@media (min-width: 1024px) {
+
+    main {
+        display: grid;
+        grid-template-columns: 320px 1fr;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    aside {
+        position: sticky;
+        top: 150px;
+        height: calc(100vh - 150px);
+
+        border-bottom: none;
+        border-right: var(--bg-line) 5px solid;
+
+        margin: -20px 0 -20px -20px;
+        padding: 20px;
+    }
+
+    aside.center {
+        display: block;
+    }
+}
+
+/* SCROLLBAR */
+
+aside::-webkit-scrollbar {
+    width: 8px;
+}
+
+aside::-webkit-scrollbar-thumb {
+    background: var(--bg-line);
+    border-radius: 10px;
+}
+
+aside::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* =========================
+   STATS 🔥
+========================= */
+
+.stats {
+    width: 100%;
+    margin-top: 15px;
+}
+
+.stat {
+    margin: 12px 0;
+}
+
+/* 🔥 NUEVO HEADER PROFESIONAL */
+
+.stat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    font-size: 11px;
+    margin-bottom: 6px;
+    color: var(--color-subtitulo);
+}
+
+/* Nombre */
+
+.stat-name {
+    letter-spacing: 0.5px;
+}
+
+/* Valor */
+
+.stat-value {
+    font-weight: bold;
+}
+
+/* Barra base */
+
+.bar {
+    width: 100%;
+    height: 10px;
+    background: #2f2f2f;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Progreso */
+
+.progress {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.4s ease;
+}
